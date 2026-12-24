@@ -12,10 +12,12 @@ Beans tracks gold gained and spent in **World of Warcraft: Forever** and **Mists
 
    | Client | AddOns directory |
    | --- | --- |
-   | WoW Forever (1.60.1) | `World of Warcraft/_forever_/Interface/AddOns/` |
+   | WoW Forever (1.60.1 and 1.60.2) | `World of Warcraft/_forever_/Interface/AddOns/` |
    | Mists of Pandaria Classic | `World of Warcraft/_classic_/Interface/AddOns/` |
 
 4. Check that `Interface/AddOns/Beans/Beans.toc` exists. Launch the game and enable **Beans** in the AddOns list at character selection.
+
+For the 1.60.2 public test realm (PTR), open the test client's installation folder from Battle.net and use its own `Interface/AddOns/` directory.
 
 ## Usage
 

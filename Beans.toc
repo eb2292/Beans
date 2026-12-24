@@ -1,8 +1,8 @@
-## Interface: 16001, 50504, 50400
+## Interface: 16001, 16002, 50504, 50400
 ## Title: Beans
 ## Notes: Tracks gold gained and spent per character this session, day, and week.
 ## Author: Beans
-## Version: 1.1.0
+## Version: 1.1.1
 ## SavedVariables: BeansDB
 
 Beans.lua
