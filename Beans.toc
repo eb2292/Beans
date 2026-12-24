@@ -2,7 +2,7 @@
 ## Title: Beans
 ## Notes: Tracks gold gained and spent per character this session, day, and week.
 ## Author: Beans
-## Version: 1.1.1
+## Version: 1.1.2
 ## SavedVariables: BeansDB
 
 Beans.lua

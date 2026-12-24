@@ -1,13 +1,19 @@
 # Beans
 
-![Beans Screenshot](/screenshot.png?raw=true)
+Beans tracks gold gained and spent in **World of Warcraft: Forever** and **Mists of Pandaria Classic**. A movable tracker shows your character's net change for the session, day, or week.
 
-Beans tracks gold gained and spent in **World of Warcraft: Forever** and **Mists of Pandaria Classic**. A small, movable display shows your character's net change for the session, day, or week.
+## Tracker settings
+
+Open **Options → AddOns → Beans** or type `/beans options`. Changes apply immediately to your character. The live preview works even when the tracker is hidden.
+
+- Adjust **Tracker size** from 75% to 200% and **Box opacity** from 0% to 100%. The defaults are 120% size and 75% opacity. The text stays fully visible when you make the box transparent.
+- Choose the session, daily, or weekly total. Toggle the tracker, position lock, Beans label, and hover tooltip.
+- Use **Center tracker** to bring a hidden or misplaced tracker back to the center of the screen. **Restore defaults** resets the settings and keeps your totals and position.
 
 ## Installation
 
-1. Close the game and [download Beans](https://github.com/eb2292/Beans/archive/refs/heads/main.zip).
-2. Extract the ZIP and rename the folder containing `Beans.toc` and `Beans.lua` from `Beans-main` to `Beans`.
+1. Close the game and [download Beans from CurseForge](https://www.curseforge.com/wow/addons/beans/files/all).
+2. Extract the ZIP. If you [downloaded the source from GitHub](https://github.com/eb2292/Beans/archive/refs/heads/main.zip), rename the folder containing `Beans.toc` and `Beans.lua` from `Beans-main` to `Beans`.
 3. Copy that folder to the AddOns directory for your client. If you're updating, replace the old files.
 
    | Client | AddOns directory |
@@ -32,7 +38,9 @@ Use `/beans` followed by one of the options below:
 
 - `/beans lock` - Lock the display in place.
 - `/beans unlock` - Allow dragging.
-- `/beans show` - Show the display.
+- `/beans options` - Open the Beans settings panel.
+- `/beans show` - Show the tracker and flash a gold line for three seconds at its saved position.
+- `/beans center` - Show the tracker and save a new position at the center of the screen.
 - `/beans hide` - Hide the display.
 - `/beans reset day` - Reset today's net total, income, and spending.
 - `/beans reset week` - Reset the weekly net total.
