@@ -1,4 +1,4 @@
-local ADDON_NAME = ...
+local FormatCoins = (C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString) or GetCoinTextureString
 
 local CHARACTER_DEFAULTS = {
   dayKey = nil,
@@ -26,18 +26,19 @@ local function GetWeekKey()
 end
 
 local function GetCharacterKey()
-  local name, realm = UnitName("player")
+  -- Forever returns a surname where Classic returns a realm.
+  local getName = UnitNameUnmodified or UnitName
+  local name, surnameOrRealm = getName("player")
   if not name then
     return "unknown"
   end
-  realm = realm or GetRealmName() or "unknown"
-  return name .. "-" .. realm
+  return name .. "-" .. (surnameOrRealm or GetRealmName() or "unknown")
 end
 
 local function FormatMoney(amount)
   local copper = math.abs(amount)
   local sign = amount < 0 and "-" or ""
-  return sign .. GetCoinTextureString(copper)
+  return sign .. FormatCoins(copper)
 end
 
 local function EnsureDefaults()
@@ -213,8 +214,13 @@ local function PrintMessage(message)
   DEFAULT_CHAT_FRAME:AddMessage("|cff8bc34aBeans:|r " .. message)
 end
 
+-- Resolve the character at login, before identity restrictions can apply during play.
+local data
+
 local function HandleSlashCommand(msg)
-  local data = GetCharacterData()
+  if not data then
+    return
+  end
   local command = string.lower(msg or "")
 
   if command == "lock" then
@@ -276,28 +282,22 @@ local function HandleSlashCommand(msg)
     PrintMessage("/beans display session - Show session net on the frame.")
     PrintMessage("/beans display daily - Show daily net on the frame.")
     PrintMessage("/beans display weekly - Show weekly net on the frame.")
-    PrintMessage("Right-click the icon to toggle session/daily/weekly display.")
+    PrintMessage("Right-click the total to cycle through session, daily, and weekly totals.")
   end
 end
 
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
-frame:RegisterEvent("PLAYER_MONEY")
 
-frame:SetScript("OnEvent", function(_, event)
+frame:SetScript("OnEvent", function(self, event)
   if event == "PLAYER_LOGIN" then
-    local data = GetCharacterData()
+    data = GetCharacterData()
     ResetIfNeeded(data)
     data.sessionNet = 0
-    CreateFrameUI(data)
     data.lastMoney = GetMoney()
+    CreateFrameUI(data)
+    self:RegisterEvent("PLAYER_MONEY")
   elseif event == "PLAYER_MONEY" then
-    local data = GetCharacterData()
-    if not data.lastMoney then
-      data.lastMoney = GetMoney()
-      return
-    end
-
     ResetIfNeeded(data)
 
     local currentMoney = GetMoney()
